@@ -1,0 +1,10 @@
+{
+  "start":"request",
+  "pages":{
+    "request":{"choices":["new", "reschedule"],"routes":[{"when":{"request":"new"},"to":"format"},{"to":"lookup"}]},
+    "lookup":{"routes":[{"to":"format"}]},
+    "format":{"choices":["video","onsite"],"routes":[{"when":{"request":"new","format":"onsite"},"to":"accessibility"},{"to":"review"}]},
+    "accessibility":{"choices":["yes","no"],"routes":[{"to":"review"}]},
+    "review":{"routes":[{"to":"$submit"}]}
+  }
+}

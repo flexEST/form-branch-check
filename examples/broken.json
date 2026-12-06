@@ -1,0 +1,9 @@
+{
+  "start":"topic",
+  "pages":{
+    "topic":{"choices":["account", "billing", "feedback"],"routes":[{"when":{"topic":"account"},"to":"verify"},{"when":{"topic":"billing"},"to":"pay"}]},
+    "verify":{"routes":[{"to":"topic"}]},
+    "pay":{"choices":["refund","invoice"],"routes":[{"when":{"topic":"billing"},"to":"$submit"},{"when":{"pay":"refund"},"to":"refund-details"}]},
+    "refund-details":{"routes":[{"to":"$submit"}]}
+  }
+}
